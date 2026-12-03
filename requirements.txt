@@ -1,1 +1,4 @@
-Flask>=3.1
+Flask
+flask_sitemapper
+python-dotenv
+requests
