@@ -1,1 +1,5 @@
 Flask>=3.1
+flask_sitemapper
+python-dotenv
+requests
+gunicorn 

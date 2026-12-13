@@ -1,6 +1,10 @@
-from flask import Flask, render_template
-import json
+from flask import Flask, render_template, jsonify
+import json, requests, os
 from flask_sitemapper import Sitemapper
+from dotenv import load_dotenv
+
+load_dotenv()
+HACKATIME_KEY = os.environ.get("HACKATIME_API_KEY")
 
 sitemapper = Sitemapper()
 
@@ -18,7 +22,6 @@ with open(app.static_folder + "/photos.json", encoding="utf-8") as f:
 def index():
     return render_template("index.html", photos=photo_list)
 
-@sitemapper.include()
 @app.route("/now/")
 def now():
     return render_template("now.html")
@@ -46,6 +49,35 @@ def page_not_found(error):
 @app.route("/sitemap.xml")
 def sitemap():
   return sitemapper.generate()
+
+@app.route("/api/hackatime")
+def get_hackatime():
+    if not HACKATIME_KEY:
+        return jsonify({"error": "hackatime not configured"}), 503
+
+    try:
+        response = requests.get(
+            "https://hackatime.hackclub.com/api/v1/my/heartbeats/most_recent",
+            headers={"Authorization": f"Bearer {HACKATIME_KEY}"},
+            timeout=5,
+        )
+        response.raise_for_status()
+        data = response.json()
+    except (requests.RequestException, ValueError):
+        return jsonify({"error": "hackatime unavailable"}), 502
+
+    if not data.get("has_heartbeat"):
+        return jsonify({"error": "no heartbeat"}), 404
+
+    heartbeat = data["heartbeat"]
+    return jsonify({
+        "project": heartbeat["project"],
+        "language": heartbeat["language"],
+        "editor": heartbeat["editor"],
+        "time_ago": data["time_ago"],
+    })
+
+
 
 if __name__ == "__main__":
     app.run(debug=True)
