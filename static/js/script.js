@@ -85,6 +85,17 @@ async function getLatestPost() {
   };
 }
 
+const hackatimeEl = document.getElementById("hackatime");
+if (hackatimeEl) {
+  fetch("/api/hackatime")
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(d => {
+      const lang = d.language ? ` in ${d.language}` : "";
+      hackatimeEl.textContent = `Last coding on ${d.project}${lang} with ${d.editor}, ${d.time_ago}.`;
+    })
+    .catch(() => { hackatimeEl.textContent = "Couldn't reach Hackatime right now."; });
+}
+
 // 1. Define the formatting options
 const options = {
   timeZone: 'Europe/London',
