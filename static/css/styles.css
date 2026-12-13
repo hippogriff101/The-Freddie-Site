@@ -41,6 +41,10 @@ a:hover {
     font-size: 1.1em;
 }
 
+code {
+    font-family: monospace;
+    font-size: 1.3rem;
+}
 button {
     color: var(--color-on-primary);
     border-radius: 25px;

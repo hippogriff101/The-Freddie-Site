@@ -91,7 +91,11 @@ if (hackatimeEl) {
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
     .then(d => {
       const lang = d.language ? ` in ${d.language}` : "";
-      hackatimeEl.textContent = `Last coding on ${d.project}${lang} with ${d.editor}, ${d.time_ago}.`;
+      const code = document.createElement("code");
+      code.textContent = d.project;
+      hackatimeEl.replaceChildren(
+        "Last coding on ", code, `${lang} with ${d.editor}, ${d.time_ago}.`
+      );
     })
     .catch(() => { hackatimeEl.textContent = "Couldn't reach Hackatime right now."; });
 }
