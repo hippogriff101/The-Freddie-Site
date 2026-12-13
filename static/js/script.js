@@ -87,7 +87,7 @@ async function getLatestPost() {
 
 const hackatimeEl = document.getElementById("hackatime");
 if (hackatimeEl) {
-  fetch("/api/hackatime")
+  fetch("/api/heartbeat")
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
     .then(d => {
       const lang = d.language ? ` in ${d.language}` : "";

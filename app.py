@@ -45,8 +45,8 @@ def page_not_found(error):
 def sitemap():
   return sitemapper.generate()
 
-@app.route("/api/hackatime")
-def get_hackatime():
+@app.route("/api/heartbeat")
+def get_heartbeat():
     if not HACKATIME_KEY:
         return jsonify({"error": "hackatime not configured"}), 503
 
