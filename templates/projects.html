@@ -14,7 +14,7 @@
                 <img src="{{ project.image }}" alt="The Freddie Site screenshot">
                 <div class="project-body">
                     <h3>{{ project.name }}</h3>
-                    <p>{{ project.description }}</p>
+                    <p>{{ project.description | safe }}</p>
                     <div class="project-links">
                         <a target="_blank" rel="noopener noreferrer" href="{{ project.demo }}"><button type="button">Demo</button></a>
                         <a target="_blank" rel="noopener noreferrer" href="{{ project.code }}"><button type="button">Code</button></a>

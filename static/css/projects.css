@@ -67,3 +67,9 @@
     transform: scale(1.1);
     cursor: pointer;
 }
+
+.project p {
+    letter-spacing: 0.04em;
+    line-height: 1.35;
+    font-size: 1.25rem
+}
