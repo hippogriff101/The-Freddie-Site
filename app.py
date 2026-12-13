@@ -72,8 +72,26 @@ def get_heartbeat():
         "time_ago": data["time_ago"],
     })
 
+@app.route("/api/hackatime")
+def get_hackatime():
+    try:
+        response = requests.get(
+            "https://hackatime.hackclub.com/api/v1/users/freddie/stats",
+            timeout=5,
+        )
+        response.raise_for_status()
+        data = response.json()
+    except (requests.RequestException, ValueError):
+        return jsonify({"error": "hackatime unavailable"}), 502
 
+    if "data" not in data:
+        return jsonify({"error": "no heartbeat"}), 404
+
+    stats = data["data"]
+    return jsonify({
+        "streak": stats["streak"],
+        "total": round(stats["total_seconds"] / 3600),
+    })
 
 if __name__ == "__main__":
-    import os
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 8000)))

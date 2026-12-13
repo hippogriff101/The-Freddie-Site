@@ -85,17 +85,27 @@ async function getLatestPost() {
   };
 }
 
-const hackatimeEl = document.getElementById("hackatime");
-if (hackatimeEl) {
+const heartbeatEl = document.getElementById("heartbeat");
+if (heartbeatEl) {
   fetch("/api/heartbeat")
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
     .then(d => {
       const lang = d.language ? ` in ${d.language}` : "";
       const code = document.createElement("code");
       code.textContent = d.project;
-      hackatimeEl.replaceChildren(
+      heartbeatEl.replaceChildren(
         "Last coding on ", code, `${lang} with ${d.editor}, ${d.time_ago}.`
       );
+    })
+    .catch(() => { heartbeatEl.textContent = "Couldn't reach Hackatime right now."; });
+}
+
+const hackatimeEl = document.getElementById("hackatime");
+if (hackatimeEl) {
+  fetch("/api/hackatime")
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(d => {
+      hackatimeEl.replaceChildren(`I have a ${d.streak} day streak and ${d.total} hours of tracked coding.`);
     })
     .catch(() => { hackatimeEl.textContent = "Couldn't reach Hackatime right now."; });
 }
