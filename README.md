@@ -4,6 +4,10 @@ After buying this domain in November 2025 with a [Summer of Making](https://summ
 
 This is Version *Four*, submitted to [Expediton](https://expediton.hackclub.com/)!
 
+![](ttps://hackatime.hackclub.com/api/v1/badge/U078VN0UU2K/project/expediton-freddie-site)
+
+![you can see i was writing this very readme while the screenshot was being taken](static/assets/readme.png)
+
 ## Running locally
 
 The site uses [Flask](https://flask.palletsprojects.com/).
