@@ -1,14 +1,12 @@
 # The-Freddie-Site
 
-After buying this domain in November 2025 with a [Summer of Making](https://summer.hackclub.com) Grant I'm finally making a proper, well made site. 
+After buying this domain in November 2025 with a [Summer of Making](https://summer.hackclub.com) Grant I've made many websites with it. 
 
-~This is Version Three, submitted to [Macondo](https://macondo.hackclub.com/)~
-
-We are now on Version Four, same site with FLASK!
+This is Version *Four*, submitted to [Expediton](https://expediton.hackclub.com/)!
 
 ## Running locally
 
-The site is a [Flask](https://flask.palletsprojects.com/) app.
+The site uses [Flask](https://flask.palletsprojects.com/).
 
 ```
 pip install -r requirements.txt
@@ -27,7 +25,11 @@ Icons - https://icons.hackclub.com/
 
 ### AI Transparency
 
-As documened on Macondo and commented to `script.js`, I don't really know JavaScript and used AI to help add in most of the js doc. I just wanted that to be here and clear. To port the site over to Flask i also used Claude to speed up the process instead of manaully adding it to each file.
+As documened on Macondo and commented to `script.js`, I don't really know JavaScript and used AI to help add in most of the js doc. I just wanted that to be here and clear. 
+
+To port the site over to Flask I also used Claude to speed up the process instead of manaully adding it to each file.
+
+I have also used Claude for things such as Hackatime intergration and helping with tasks, please deduct fairly in regards to Expedition's AI policy.
 
 ### License
 
