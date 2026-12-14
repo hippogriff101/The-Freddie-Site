@@ -1,5 +1,5 @@
 from flask import Flask, render_template, jsonify
-import json, requests, os
+import json, requests, os, time
 from flask_sitemapper import Sitemapper
 from dotenv import load_dotenv
 
@@ -45,19 +45,30 @@ def page_not_found(error):
 def sitemap():
   return sitemapper.generate()
 
+CACHE_SECONDS = 60
+_cache = {}
+
+def fetch_hackatime(url, headers=None):
+    cached = _cache.get(url)
+    if cached and time.time() - cached[0] < CACHE_SECONDS:
+        return cached[1]
+
+    response = requests.get(url, headers=headers, timeout=5)
+    response.raise_for_status()
+    data = response.json()
+    _cache[url] = (time.time(), data)
+    return data
+
 @app.route("/api/heartbeat")
 def get_heartbeat():
     if not HACKATIME_KEY:
         return jsonify({"error": "hackatime not configured"}), 503
 
     try:
-        response = requests.get(
+        data = fetch_hackatime(
             "https://hackatime.hackclub.com/api/v1/my/heartbeats/most_recent",
             headers={"Authorization": f"Bearer {HACKATIME_KEY}"},
-            timeout=5,
         )
-        response.raise_for_status()
-        data = response.json()
     except (requests.RequestException, ValueError):
         return jsonify({"error": "hackatime unavailable"}), 502
 
@@ -75,12 +86,7 @@ def get_heartbeat():
 @app.route("/api/hackatime")
 def get_hackatime():
     try:
-        response = requests.get(
-            "https://hackatime.hackclub.com/api/v1/users/freddie/stats",
-            timeout=5,
-        )
-        response.raise_for_status()
-        data = response.json()
+        data = fetch_hackatime("https://hackatime.hackclub.com/api/v1/users/freddie/stats")
     except (requests.RequestException, ValueError):
         return jsonify({"error": "hackatime unavailable"}), 502
 

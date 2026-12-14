@@ -162,7 +162,15 @@ const updateTimeVariable = () => {
   // Update your DOM element inside the interval so it actually refreshes on screen
   const dateElement = document.getElementById("date");
   if (dateElement) {
-    dateElement.textContent = currentLondonTime;
+    const i = currentLondonTime.lastIndexOf(":");
+    const colon = document.createElement("span");
+    colon.className = "blink";
+    colon.textContent = ":";
+    dateElement.replaceChildren(
+      currentLondonTime.slice(0, i),
+      colon,
+      currentLondonTime.slice(i + 1)
+    );
   }
   
   console.log("Variable updated:", currentLondonTime);
