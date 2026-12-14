@@ -1,31 +1,8 @@
-// OK, I don't know JS, pretty much all of this JavaScript doc is vibecoded! Thats ok, right? We can still be friends? :sob: 
 (function () {
 console.log("Hey, welcome to my site fellow coder!")
+// OK, I don't know JS, pretty much all of this JavaScript doc is vibecoded! Thats ok, right? We can still be friends? :sob: 
 
-getLatestPost().then(post => {
-  const title = document.getElementById("post-title");
-  const date = document.getElementById("post-date");
-  const postLink = document.getElementById("post-link");
-
-  if (title) {
-    title.textContent = post.title;
-  }
-
-  if (date) {
-    date.textContent = new Date(post.date).toLocaleDateString("en-GB", {
-      day: "numeric",
-      month: "long",
-      year: "numeric"
-    });
-  }
-
-  if (postLink) {
-    postLink.href = post.link;
-  }
-}).catch(function (error) {
-  console.error("Blog fetch error:", error);
-});
-
+// gh commits
 var root = document.getElementById("footer-commit");
 if (!root) return;
 
@@ -56,10 +33,35 @@ fetch("https://api.github.com/repos/" + owner + "/" + repo + "/commits?per_page=
     hash.textContent = "(" + latest.sha.slice(0, 7) + ")";
     })
     .catch(function (error) {
-    // Keep fallback link and text when API is unavailable.
     console.error("GitHub API Error:", error);
     });
 })();
+
+// fetch my blog posts 
+
+getLatestPost().then(post => {
+  const title = document.getElementById("post-title");
+  const date = document.getElementById("post-date");
+  const postLink = document.getElementById("post-link");
+
+  if (title) {
+    title.textContent = post.title;
+  }
+
+  if (date) {
+    date.textContent = new Date(post.date).toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+  }
+
+  if (postLink) {
+    postLink.href = post.link;
+  }
+}).catch(function (error) {
+  console.error("Blog fetch error:", error);
+});
 
 async function getLatestPost() {
   const res = await fetch("https://blog.freddieyershon.co.uk/feed.xml");
@@ -85,6 +87,7 @@ async function getLatestPost() {
   };
 }
 
+// hackatime things
 const heartbeatEl = document.getElementById("heartbeat");
 if (heartbeatEl) {
   fetch("/api/heartbeat")
@@ -110,7 +113,7 @@ if (hackatimeEl) {
     .catch(() => { hackatimeEl.textContent = "Couldn't reach Hackatime right now."; });
 }
 
-// 1. Define the formatting options
+// Current time for me
 const options = {
   timeZone: 'Europe/London',
   month: 'long',
@@ -120,7 +123,6 @@ const options = {
   hour12: false 
 };
 
-// New option specifically to get the full weekday name (e.g., "Thursday")
 const weekdayOptions = {
   timeZone: 'Europe/London',
   weekday: 'long'
@@ -129,7 +131,6 @@ const weekdayOptions = {
 const formatter = new Intl.DateTimeFormat('en-GB', options);
 const weekdayFormatter = new Intl.DateTimeFormat('en-GB', weekdayOptions);
 
-// Helper function to get the correct ordinal suffix (st, nd, rd, th)
 function getOrdinalSuffix(day) {
   if (day > 3 && day < 21) return 'th';
   switch (day % 10) {
@@ -140,26 +141,19 @@ function getOrdinalSuffix(day) {
   }
 }
 
-// 2. Initialize the variable where your pretty date will live
 let currentLondonTime = "";
 
-// 3. Create the update function
 const updateTimeVariable = () => {
   const now = new Date();
   
-  // Get the day number specifically for London
   const londonDay = parseInt(now.toLocaleDateString('en-GB', { timeZone: 'Europe/London', day: 'numeric' }));
   
-  // Get the weekday string (e.g., "Tuesday")
   const weekday = weekdayFormatter.format(now);
   
-  // Format the rest of the date (e.g., "June 2026, 15:16")
   const parts = formatter.format(now); 
   
-  // Combine them: "Tuesday, 2nd June 2026, 15:16"
   currentLondonTime = `${weekday}, ${londonDay}${getOrdinalSuffix(londonDay)} ${parts}`;
   
-  // Update your DOM element inside the interval so it actually refreshes on screen
   const dateElement = document.getElementById("date");
   if (dateElement) {
     const i = currentLondonTime.lastIndexOf(":");
@@ -176,7 +170,6 @@ const updateTimeVariable = () => {
   console.log("Variable updated:", currentLondonTime);
 };
 
-// 4. Run immediately and set the 1-minute interval
 updateTimeVariable();
 setInterval(updateTimeVariable, 60000);
 
