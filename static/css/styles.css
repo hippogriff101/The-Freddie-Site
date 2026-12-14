@@ -124,6 +124,17 @@ button:hover {
 #mybutton img:hover {
     transform: scale(1.5);
 }
+
+.otherbuttons img {
+    transition: all var(--transition-fast);
+    height: 31px;
+    width: 88px;
+}
+
+.otherbuttons img:hover {
+    transform: scale(1.5);
+}
+
 #hackclub {
     color: #ec3750;
 }

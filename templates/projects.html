@@ -11,7 +11,7 @@
     <div class="projects">
         {% for project in projects %}
             <div class="project">
-                <img src="{{ project.image }}" alt="The Freddie Site screenshot">
+                <img src="{{ project.image }}" alt="{{ project.name }}">
                 <div class="project-body">
                     <h3>{{ project.name }}</h3>
                     <p>{{ project.description | safe }}</p>
