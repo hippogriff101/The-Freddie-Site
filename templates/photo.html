@@ -7,7 +7,7 @@
     <h2>A place to store my photos!</h2>
     <p>I love photography but don't have a proper camera yet, all of these were pictures on a iPhone 11 or a iPhone 15 Pro! :></p>
 
-    <div class="photos" style="display: grid; grid-template-columns: repeat(3, 200px); gap: 8px 8px; justify-content: center; align-items: start;">
+    <div class="photos" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px 8px; justify-content: center; align-items: start;">
         {% for photo in photos %}
             <figure style="margin: 0; width: 200px; text-align: {{ loop.cycle('left', 'center', 'right') }};">
             <img loading="lazy" src="{{ photo.url }}" alt="{{ photo.subhead }}">
