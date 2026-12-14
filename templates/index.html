@@ -25,7 +25,7 @@
     <div class="photos">
         <h3>Photos</h3>
             {% for photo in photos if photo.feature %}
-                <a href="{{ url_for('photo') }}"><img src="{{ photo.url }}"></a>
+                <a loading="lazy" href="{{ url_for('photo') }}"><img src="{{ photo.url }}"></a>
             {% endfor %}
     </div>
     <h3>Blog</h3>
