@@ -1,4 +1,4 @@
-from flask import Flask, render_template, jsonify
+from flask import Flask, render_template, jsonify, send_from_directory
 import json, requests, os, time
 from flask_sitemapper import Sitemapper
 from dotenv import load_dotenv
@@ -39,6 +39,10 @@ def photo():
 @app.errorhandler(404)
 def page_not_found(error):
     return render_template("404.html"), 404
+
+@app.route("/robots.txt")
+def robots():
+    return send_from_directory(app.static_folder, "robots.txt")
 
 @app.route("/sitemap.xml")
 def sitemap():

@@ -13,11 +13,16 @@ This is Version *Four*, submitted to [Expediton](https://expediton.hackclub.com/
 The site uses [Flask](https://flask.palletsprojects.com/).
 
 ```
+git clone https://github.com/hippogriff101/The-Freddie-Site
+cd The-Freddie-Site
+
 pip install -r requirements.txt
 python app.py
 ```
 
 Pages live in `templates/` (they all extend `base.html`), and CSS, JS and images live in `static/`.
+
+Make sure `HACKATIME_API_KEY` is stored in the `.env` if you want stats on `/now`
 
 ## Credits
 
