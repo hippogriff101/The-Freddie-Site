@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'Jersey';
-  src: url('assets/font/Jersey10-Regular.ttf') format('truetype');
+  src: url('../assets/font/Jersey10-Regular.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -41,6 +41,10 @@ a:hover {
     font-size: 1.1em;
 }
 
+code {
+    font-family: monospace;
+    font-size: 1.3rem;
+}
 button {
     color: var(--color-on-primary);
     border-radius: 25px;
@@ -120,6 +124,17 @@ button:hover {
 #mybutton img:hover {
     transform: scale(1.5);
 }
+
+.otherbuttons img {
+    transition: all var(--transition-fast);
+    height: 31px;
+    width: 88px;
+}
+
+.otherbuttons img:hover {
+    transform: scale(1.5);
+}
+
 #hackclub {
     color: #ec3750;
 }
@@ -207,4 +222,16 @@ pagering-link {
     color: var(--color-primary-hover);
     background: none;
     transform: none;
+}
+
+.blink {
+    animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .blink { animation: none; }
 }

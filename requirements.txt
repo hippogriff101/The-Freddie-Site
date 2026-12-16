@@ -2,3 +2,4 @@ Flask
 flask_sitemapper
 python-dotenv
 requests
+gunicorn 

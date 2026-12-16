@@ -1,0 +1,37 @@
+[
+    {
+        "name": "The Freddie Site",
+        "description": "<i>Hey that looks familiar...</i> it's the website you are on NOW! This is my personal site, I'm very proud of how it turned out. Only it's 4th iteration",
+        "image": "https://cdn.hackclub.com/019efda9-b896-71db-b121-cd08fb3a24aa/image.png",
+        "demo": "https://freddieyershon.co.uk/?ref=omgyouactuallyclickedit",
+        "code": "https://github.com/hippogriff101/The-Freddie-Site"
+    },
+    {
+        "name": "An Inspector Calls API",
+        "description": "A simple Express API to get An Inspector Calls quotes!",
+        "image": "https://cdn.hackclub.com/01a1ccf2-5582-764b-95ea-e5221016d501/cpwir9h.png",
+        "demo": "https://aic.freddieyershon.co.uk/",
+        "code": "https://github.com/hippogriff101/aic-api"
+    },
+    {
+        "name": "MAGA",
+        "description": "A multi-segment Godot action game made at Hack Club's Expedition Hackathon in Galway. The aim of the game: fix the US economy!",
+        "image": "https://cdn.hackclub.com/01a27070-d46e-7523-90bc-1a7629ceeda1/jzqcwiv.png",
+        "demo": "https://freeformwave.itch.io/maga",
+        "code": "https://github.com/Expedition-Studio/lost-and-found"
+    },
+    {
+        "name": "Red Light Green Light",
+        "description": "<i>My first hardware project!</i> I made this project for Macondo using an ESP32 kit.",
+        "image": "https://cdn.hackclub.com/019e6b2d-8f40-7055-8545-ba1797f27a62/image.png",
+        "demo": "https://www.youtube.com/watch?v=T1XPNQFDfY8",
+        "code": "https://github.com/hippogriff101/RedLightGreenLight"
+    },
+    {
+        "name": "Pride",
+        "description": "A Seterra-style quiz for LGBTQ+ pride flags. Built with Claude Code.",
+        "image": "https://cdn.hackclub.com/01a27078-797a-7d79-87d8-8f3b457cc53a/image.png",
+        "demo": "https://pride.yershon.dev/?ref=projects",
+        "code": "https://github.com/hippogriff101/pride"
+    }
+]
