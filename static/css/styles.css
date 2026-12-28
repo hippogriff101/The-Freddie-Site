@@ -8,7 +8,8 @@
 
 :root {
     --color-bg: #E6EEC9;
-    --color-text: #7DA78C;
+    --color-text: #486A54;
+    --color-heading: #7DA78C;
     --color-primary: #35858E;
     --color-primary-hover: #4CA6B1;
     --color-on-primary: var(--color-bg);
@@ -23,6 +24,16 @@ body {
     color: var(--color-text);
     font-family: var(--font-family-base);
     font-size: 1.5rem;
+}
+
+h1, h2, h3, h4 {
+    color: var(--color-heading);
+}
+
+p {
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 footer {
@@ -101,6 +112,7 @@ button:hover {
 }
 
 .blog small {
+    color: var(--color-on-primary);
     display: block;
     margin-top: 0;
 }

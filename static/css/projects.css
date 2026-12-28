@@ -38,6 +38,7 @@
 }
 
 .project h3 {
+    color: var(--color-on-primary);
     margin: 0 0 8px;
 }
 
