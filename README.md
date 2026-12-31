@@ -24,6 +24,8 @@ Pages live in `templates/` (they all extend `base.html`), and CSS, JS and images
 
 Make sure `HACKATIME_API_KEY` is stored in the `.env` if you want stats on `/now`
 
+Add `BIRTHDAY` (an ISO date/time such as `2010-01-01T08:30:00+00:00`) to the `.env` to show the live age counter on `/now`. Without it the counter is hidden.
+
 ## Credits
 
 Font - [Jersey 10 Regular ](static/assets/font/OFL.txt)

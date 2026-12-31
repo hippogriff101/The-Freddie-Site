@@ -173,6 +173,19 @@ const updateTimeVariable = () => {
 updateTimeVariable();
 setInterval(updateTimeVariable, 60000);
 
+const ageEl = document.getElementById("age");
+if (ageEl) {
+  const birthday = Number(ageEl.dataset.birthday);
+  const msPerYear = 365.2425 * 24 * 60 * 60 * 1000;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const tick = () => {
+    ageEl.textContent = ((Date.now() - birthday) / msPerYear).toFixed(reducedMotion ? 2 : 9);
+    if (!reducedMotion) requestAnimationFrame(tick);
+  };
+  tick();
+}
+
 // Info button popup
 (function () {
   const button = document.getElementById("info-button");

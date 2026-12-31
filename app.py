@@ -1,10 +1,26 @@
 from flask import Flask, render_template, jsonify, send_from_directory
 import json, requests, os, time
+from datetime import datetime, timezone
 from flask_sitemapper import Sitemapper
 from dotenv import load_dotenv
 
 load_dotenv()
 HACKATIME_KEY = os.environ.get("HACKATIME_API_KEY")
+
+def load_birthday_ms():
+    raw = os.environ.get("BIRTHDAY")
+    if not raw:
+        return None
+    try:
+        birthday = datetime.fromisoformat(raw.strip())
+    except ValueError:
+        print("BIRTHDAY is not a valid ISO date, hiding the age counter")
+        return None
+    if birthday.tzinfo is None:
+        birthday = birthday.replace(tzinfo=timezone.utc)
+    return int(birthday.timestamp() * 1000)
+
+BIRTHDAY_MS = load_birthday_ms()
 
 sitemapper = Sitemapper()
 
@@ -24,7 +40,7 @@ def index():
 
 @app.route("/now/")
 def now():
-    return render_template("now.html")
+    return render_template("now.html", birthday_ms=BIRTHDAY_MS)
 
 @sitemapper.include()
 @app.route("/projects/")

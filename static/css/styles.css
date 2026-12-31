@@ -240,6 +240,10 @@ pagering-link {
     animation: blink 1s steps(1) infinite;
 }
 
+#age {
+    font-variant-numeric: tabular-nums;
+}
+
 @keyframes blink {
     50% { opacity: 0; }
 }
